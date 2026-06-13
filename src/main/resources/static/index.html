@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>SSE - Sensores de Temperatura</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>Monitoramento de Temperatura</h1>
+
+    <div class="status" id="status">Conectando...</div>
+
+    <div class="cards">
+        <div class="card" id="card-sala">
+            <h2>Sala</h2>
+            <div class="temperatura" id="temp-sala">-- °C</div>
+            <div class="timestamp" id="time-sala">Aguardando atualização...</div>
+        </div>
+
+        <div class="card" id="card-server">
+            <h2>Server</h2>
+            <div class="temperatura" id="temp-server">-- °C</div>
+            <div class="timestamp" id="time-server">Aguardando atualização...</div>
+        </div>
+
+        <div class="card" id="card-externo">
+            <h2>Externo</h2>
+            <div class="temperatura" id="temp-externo">-- °C</div>
+            <div class="timestamp" id="time-externo">Aguardando atualização...</div>
+        </div>
+    </div>
+
+    <script>
+        const statusConexao = document.getElementById('status');
+
+        // Abre a conexão SSE com o endpoint criado no Spring Boot
+        const source = new EventSource('/sensores/stream');
+
+        source.onopen = function () {
+            statusConexao.textContent = 'Conectado';
+            statusConexao.style.color = 'green';
+        };
+
+        source.addEventListener('temperatura', function (event) {
+            const leitura = JSON.parse(event.data);
+
+            const sensor = leitura.sensor;
+            const valor = leitura.valor.toFixed(2);
+            const data = new Date(leitura.timestamp);
+
+            document.getElementById(`temp-${sensor}`).textContent = `${valor} °C`;
+            document.getElementById(`time-${sensor}`).textContent =
+                `Última atualização: ${data.toLocaleString('pt-BR')}`;
+        });
+
+        source.onerror = function () {
+            statusConexao.textContent = 'Reconectando...';
+            statusConexao.style.color = 'orange';
+        };
+    </script>
+
+</body>
+</html>
