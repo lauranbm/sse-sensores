@@ -7,6 +7,13 @@
 
 ---
 
+## Repositório
+
+O código-fonte completo deste projeto está disponível em:
+
+https://github.com/lauranbm/sse-sensores
+
+
 # Descrição do Projeto
 
 Este projeto foi desenvolvido como atividade prática da disciplina de **Mensageria e Streams em Aplicações** com o objetivo de demonstrar o funcionamento do protocolo **Server-Sent Events (SSE)**.
@@ -45,7 +52,7 @@ Além disso, a interface informa o estado atual da conexão, indicando se ela es
 Após obter o link do repositório no GitHub, execute o comando abaixo:
 
 ```bash
-git clone <URL_DO_REPOSITORIO>
+git clone <https://github.com/lauranbm/sse-sensores.git>
 ```
 
 ## 2. Acessar a pasta do projeto
